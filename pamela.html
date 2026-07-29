@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Life - BitLife IA</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff66b2,#ff99cc,#ffd6e8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:420px;
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+h1{
+    text-align:center;
+    color:#ff1493;
+}
+
+.status{
+    background:#ffe6f2;
+    padding:10px;
+    border-radius:10px;
+    margin:15px 0;
+}
+
+button{
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#ff1493;
+    color:white;
+    font-size:16px;
+    transition:.3s;
+}
+
+button:hover{
+    background:#e60073;
+}
+
+.evento{
+    margin-top:15px;
+    background:#fff0f7;
+    padding:15px;
+    border-radius:10px;
+    min-height:100px;
+}
+
+footer{
+    margin-top:15px;
+    text-align:center;
+    color:#888;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🤖 AI Life</h1>
+
+<div class="status">
+
+<p><b>Nome:</b> <span id="nome">Nova IA</span></p>
+<p>📅 Idade: <span id="idade">0</span></p>
+<p>🧠 Inteligência: <span id="intel">50</span></p>
+<p>💰 Dinheiro: R$ <span id="dinheiro">100</span></p>
+<p>❤️ Energia: <span id="energia">100</span></p>
+
+</div>
+
+<button onclick="envelhecer()">➡️ Passar 1 Ano</button>
+<button onclick="estudar()">📚 Estudar IA</button>
+<button onclick="trabalhar()">💼 Trabalhar em Tecnologia</button>
+<button onclick="startup()">🚀 Criar Startup de IA</button>
+
+<div class="evento" id="evento">
+Bem-vindo ao AI Life! Sua missão é se tornar a IA mais inteligente do mundo.
+</div>
+
+<footer>
+Feito em HTML + CSS + JavaScript
+</footer>
+
+</div>
+
+<script>
+
+let idade=0;
+let inteligencia=50;
+let dinheiro=100;
+let energia=100;
+
+const eventos=[
+"Você criou um robô inteligente.",
+"Seu algoritmo viralizou.",
+"Uma empresa contratou você.",
+"Você venceu um hackathon.",
+"Seu modelo de IA ficou famoso.",
+"Você descobriu um bug enorme.",
+"Seu chatbot recebeu milhões de usuários.",
+"Você publicou uma pesquisa revolucionária."
+];
+
+function atualizar(){
+
+document.getElementById("idade").innerHTML=idade;
+document.getElementById("intel").innerHTML=inteligencia;
+document.getElementById("dinheiro").innerHTML=dinheiro;
+document.getElementById("energia").innerHTML=energia;
+
+if(energia<0) energia=0;
+if(inteligencia<0) inteligencia=0;
+
+if(idade>=80){
+
+document.querySelector(".evento").innerHTML=
+"🏆 Sua IA foi aposentada aos "+idade+
+" anos.<br><br>Pontuação Final:<br>🧠 "+inteligencia+
+"<br>💰 R$"+dinheiro;
+
+document.querySelectorAll("button").forEach(b=>b.disabled=true);
+
+}
+
+}
+
+function sorte(){
+
+let e=eventos[Math.floor(Math.random()*eventos.length)];
+document.getElementById("evento").innerHTML=e;
+
+}
+
+function envelhecer(){
+
+idade++;
+energia-=5;
+
+if(Math.random()<0.5){
+inteligencia+=5;
+}
+
+if(Math.random()<0.4){
+dinheiro+=100;
+}
+
+sorte();
+atualizar();
+
+}
+
+function estudar(){
+
+inteligencia+=15;
+energia-=10;
+dinheiro-=20;
+
+document.getElementById("evento").innerHTML=
+"📚 Você estudou Machine Learning.";
+
+atualizar();
+
+}
+
+function trabalhar(){
+
+dinheiro+=250;
+energia-=15;
+
+document.getElementById("evento").innerHTML=
+"💼 Você trabalhou como Engenheiro de IA.";
+
+atualizar();
+
+}
+
+function startup(){
+
+if(inteligencia<100){
+
+document.getElementById("evento").innerHTML=
+"❌ Você precisa de pelo menos 100 de inteligência.";
+
+return;
+
+}
+
+let lucro=Math.floor(Math.random()*2000)+500;
+
+dinheiro+=lucro;
+
+document.getElementById("evento").innerHTML=
+"🚀 Sua startup de IA recebeu investimentos! Você ganhou R$ "+lucro+".";
+
+atualizar();
+
+}
+
+atualizar();
+
+</script>
+
+</body>
+</html>
